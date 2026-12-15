@@ -75,6 +75,7 @@ function syncStudentAccountUI() {
   if (dot) dot.classList.toggle("guest", !currentStudent.loggedIn);
   const primaryAction = document.getElementById("topPrimaryActionLabel");
   if (primaryAction) primaryAction.textContent = currentStudent.loggedIn ? "Dashboard" : "Book Lab";
+  updateAccountBookingDock();
 
   const slotsBadge = document.getElementById("slotsAccountBadge");
   if (slotsBadge) {
@@ -99,8 +100,55 @@ function syncStudentAccountUI() {
 }
 
 function handleTopPrimaryAction() {
-  if (currentStudent.loggedIn) openAccountModal();
+  if (currentStudent.loggedIn) openDashboardModal();
   else scrollToSection("section-slots");
+}
+
+function closeDashboardModal() {
+  document.getElementById("dashboardModal")?.setAttribute("hidden", "");
+}
+
+function openDashboardModal() {
+  if (!currentStudent.loggedIn) {
+    scrollToSection("section-slots");
+    window.lumiAgentAPI?.speak("Choose a lab and I’ll help you find a seat.");
+    return;
+  }
+  renderDashboard();
+  document.getElementById("dashboardModal")?.removeAttribute("hidden");
+}
+
+function renderDashboard() {
+  const host = document.getElementById("dashboardBody");
+  if (!host) return;
+  const records = readBookingHistory();
+  const userRecords = records.filter(record => record.usn === currentStudent.usn);
+  const openSeats = CAMPUS_LABS.filter(lab => !lab.blockedAt.includes(currentSlotTime))
+    .reduce((sum, lab) => sum + Math.max(0, 18 - lab.busySeats.length), 0);
+  const mostUsed = CAMPUS_LABS.map(lab => ({
+    lab,
+    count: records.filter(record => record.labId === lab.id).length
+  })).sort((a, b) => b.count - a.count)[0];
+  const bars = CAMPUS_LABS.map(lab => {
+    const count = records.filter(record => record.labId === lab.id).length;
+    const width = Math.max(6, Math.min(100, count * 18 + 6));
+    return `<div class="dashboard-bar-row"><span>${lab.short}</span><div class="dashboard-bar-track"><i style="width:${width}%"></i></div><strong>${count}</strong></div>`;
+  }).join("");
+  const recent = userRecords.slice(-4).reverse();
+  const recentHtml = recent.length ? recent.map(item => `<li><span><strong>${escapeStudyHtml(item.lab)}</strong><small>${escapeStudyHtml(item.seat)} · ${escapeStudyHtml(item.when)}</small></span><b>${escapeStudyHtml(item.software)}</b></li>`).join("") : `<li class="dashboard-empty">No lab bookings yet. Choose an open workstation to get started.</li>`;
+  host.innerHTML = `
+    <div class="dashboard-welcome"><span>Welcome back, ${escapeStudyHtml(currentStudent.name.split(" ")[0])}</span><small>${escapeStudyHtml(currentStudent.usn)} · ${escapeStudyHtml(currentStudent.branch)}</small></div>
+    <div class="dashboard-stat-grid">
+      <article><span>TOTAL BOOKINGS</span><strong>${records.length}</strong><small>${userRecords.length} by you · saved on this device</small></article>
+      <article><span>OPEN SEATS NOW</span><strong>${openSeats}</strong><small>Sample timetable · ${escapeStudyHtml(currentSlotTime)}</small></article>
+      <article><span>MOST USED LAB</span><strong class="dashboard-stat-name">${escapeStudyHtml(mostUsed?.lab.short || "—")}</strong><small>${mostUsed?.count || 0} demo booking${mostUsed?.count === 1 ? "" : "s"}</small></article>
+      <article><span>ENGINEERING TOOLS</span><strong>08</strong><small>Compilers, CAED, MATLAB &amp; VLabs</small></article>
+    </div>
+    <div class="dashboard-columns">
+      <section class="dashboard-panel"><div class="dashboard-panel-title"><div><span>WORKSTATION ACTIVITY</span><h4>Bookings by lab</h4></div><span class="dashboard-live-label">DEMO DATA</span></div>${bars}<p class="dashboard-note">Usage is counted from bookings saved in this browser. Seat availability is sample campus data.</p></section>
+      <section class="dashboard-panel"><div class="dashboard-panel-title"><div><span>RECENT ACTIVITY</span><h4>Your reservations</h4></div><button class="dashboard-link" onclick="closeDashboardModal();scrollToSection('section-slots')">Find a seat ↗</button></div><ul class="dashboard-bookings">${recentHtml}</ul></section>
+    </div>
+  `;
 }
 
 function openAccountModal() {
@@ -2193,7 +2241,7 @@ function renderCampusLabs() {
     const isSelected = lab.id === selectedLabId && !isBlocked;
     return `
       <div class="campus-lab-card ${isSelected ? 'selected' : ''} ${isBlocked ? 'lecture-blocked' : ''}"
-           onclick="${isBlocked ? '' : `selectCampusLab('${lab.id}')`}">
+           ${isBlocked ? `role="button" tabindex="0" aria-label="${lab.short} is reserved for a lecture. Ask Lumi for study alternatives." onclick="handleBlockedLabClick('${lab.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleBlockedLabClick('${lab.id}');}"` : `onclick="selectCampusLab('${lab.id}')"`}>
         <div class="clc-top">
           <span class="clc-status ${isBlocked ? 'blocked' : 'open'}">
             ${isBlocked ? '✕ LECTURE' : `● ${18 - lab.busySeats.length} FREE`}
@@ -2208,6 +2256,86 @@ function renderCampusLabs() {
     `;
   }).join("");
   renderSeatMatrix();
+}
+
+function handleBlockedLabClick(labId) {
+  const lab = CAMPUS_LABS.find(item => item.id === labId);
+  if (!lab) return;
+  const isCaed = labId === "lab-108";
+  const subject = isCaed ? "CAED & orthographic drawing" : (labId === "lab-304" ? "deep learning" : "engineering");
+  const officialUrl = labId === "lab-304"
+    ? "https://www.nptel.ac.in/courses/106106184"
+    : "https://nptel.ac.in/courses";
+  const resourceLabel = isCaed ? "Open the CAED study sheet" : "Browse the ShiftLab Study Vault";
+  const resourceAction = isCaed
+    ? `openStudyResource('res-caed')`
+    : `closeResourceModal();scrollToSection('section-resources')`;
+  document.getElementById("resModalCategory").textContent = "LUMI · LECTURE ALTERNATIVE";
+  document.getElementById("resModalTitle").textContent = `A study detour for ${lab.short}`;
+  document.getElementById("resModalBody").innerHTML = `
+    <div class="lecture-help-card">
+      <div class="lecture-help-orb" aria-hidden="true">✦</div>
+      <div><span class="dashboard-live-label">${escapeStudyHtml(lab.lectureNote || "LECTURE IN PROGRESS")}</span>
+        <p><strong>Oops, this room is in use.</strong> I’ll help you keep going with ${subject} while it’s booked. The campus schedule shown here is a demo timetable.</p>
+        <h4>Where would you like to study?</h4>
+        <div class="lecture-help-actions">
+          <button type="button" class="btn-primary-kinetic" onclick="${resourceAction}">${resourceLabel} ↗</button>
+          <a class="btn-outline-pill" href="${officialUrl}" target="_blank" rel="noopener">Official NPTEL courses ↗</a>
+        </div>
+        <small>Choose a destination to open it; Lumi won’t redirect you automatically.</small>
+      </div>
+    </div>`;
+  document.getElementById("resourceViewerModal").removeAttribute("hidden");
+  window.lumiAgentAPI?.escortTo?.(document.querySelector(`.campus-lab-card[aria-label^="${lab.short}"]`), `Oops — ${lab.short} has a lecture. I found a ${isCaed ? "CAED sheet" : "study detour"} for you. Want to open it?`, false);
+}
+
+function readBookingHistory() {
+  try {
+    const data = JSON.parse(localStorage.getItem("shiftlab_booking_history") || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch (_) { return []; }
+}
+
+function readActiveBooking() {
+  try { return JSON.parse(localStorage.getItem("shiftlab_active_booking") || "null"); }
+  catch (_) { return null; }
+}
+
+function updateAccountBookingDock() {
+  const summary = document.getElementById("bookingDockSummary");
+  if (!summary) return;
+  const booking = readActiveBooking();
+  if (!currentStudent.loggedIn || !booking || booking.usn !== currentStudent.usn) {
+    summary.setAttribute("hidden", "");
+    return;
+  }
+  const when = document.getElementById("bookingDockWhen");
+  const where = document.getElementById("bookingDockWhere");
+  const start = new Date(booking.scheduledAt);
+  const mins = Math.ceil((start.getTime() - Date.now()) / 60000);
+  const sameDay = start.toDateString() === new Date().toDateString();
+  const time = start.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  if (when) when.textContent = mins > 0 && mins <= 30 ? `Starts in ${mins} min` : `Booked · ${sameDay ? "Today" : "Tomorrow"} ${time}`;
+  if (where) where.textContent = `${booking.lab} · ${booking.seat} · ${booking.walk}`;
+  summary.removeAttribute("hidden");
+}
+
+function renderIndoorRoute(lab) {
+  const stepsHost = document.getElementById("lpcRouteSteps");
+  const duration = document.getElementById("lpcRouteDuration");
+  if (!stepsHost || !lab) return;
+  const parts = lab.building.split("·").map(part => part.trim());
+  const steps = ["Main atrium", parts[0], parts[1] || "Ground floor", lab.short];
+  stepsHost.innerHTML = steps.map((step, index) => `<span class="lpc-route-step"><i>${index + 1}</i><b>${escapeStudyHtml(step)}</b></span>${index < steps.length - 1 ? `<span class="lpc-route-connector" aria-hidden="true"></span>` : ""}`).join("");
+  if (duration) duration.textContent = lab.walk.toUpperCase();
+}
+
+function showIndoorRoute() {
+  const lab = CAMPUS_LABS.find(item => item.id === selectedLabId) || CAMPUS_LABS[0];
+  const nav = document.querySelector(".lpc-micro-nav");
+  const expanded = nav?.classList.toggle("route-expanded");
+  window.lumiAgentAPI?.escortTo?.(".lpc-micro-nav", `${lab.short} is ${lab.walk} from the main atrium. Follow the numbered route beside your pass.`, false);
+  if (expanded) nav?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 async function handleLumiLabIntent(query) {
@@ -2276,6 +2404,7 @@ function renderSeatMatrix() {
   const lab = CAMPUS_LABS.find(l => l.id === selectedLabId) || CAMPUS_LABS[0];
   document.getElementById("selectedLabBuilding").textContent = lab.building;
   document.getElementById("selectedLabName").textContent = lab.name;
+  renderIndoorRoute(lab);
 
   if (lab.busySeats.includes(selectedSeatNum)) {
     for (let s = 1; s <= 18; s++) { if (!lab.busySeats.includes(s)) { selectedSeatNum = s; break; } }
@@ -2342,6 +2471,42 @@ function updateReservationPassDOM() {
   refreshLivePassQR();
 }
 
+function getNextSlotStart(slotLabel) {
+  const match = String(slotLabel).match(/^(\d{1,2}):(\d{2})/);
+  const at = new Date();
+  if (!match) return new Date(at.getTime() + 60 * 60 * 1000);
+  let hour = Number(match[1]) % 12;
+  // ShiftLab's sample campus booking windows are all afternoon slots.
+  hour += 12;
+  at.setHours(hour, Number(match[2]), 0, 0);
+  if (at.getTime() <= Date.now()) at.setDate(at.getDate() + 1);
+  return at;
+}
+
+function saveBookingRecord() {
+  const lab = CAMPUS_LABS.find(item => item.id === selectedLabId) || CAMPUS_LABS[0];
+  const record = {
+    passId: activePassId,
+    usn: currentStudent.usn,
+    student: currentStudent.name,
+    labId: lab.id,
+    lab: lab.short,
+    seat: `PC-${String(selectedSeatNum).padStart(2, "0")}`,
+    walk: lab.walk,
+    when: getEffectiveTimeRange(currentSlotTime, slotExtendedOneHour),
+    software: SW_DISPLAY_NAMES[currentSlotSoftware],
+    createdAt: new Date().toISOString(),
+    scheduledAt: getNextSlotStart(currentSlotTime).toISOString()
+  };
+  const records = readBookingHistory().filter(item => item.passId !== record.passId);
+  records.push(record);
+  try {
+    localStorage.setItem("shiftlab_booking_history", JSON.stringify(records.slice(-100)));
+    localStorage.setItem("shiftlab_active_booking", JSON.stringify(record));
+  } catch (_) {}
+  updateAccountBookingDock();
+}
+
 function refreshLivePassQR() {
   const canvas = document.getElementById("livePassQrCanvas");
   if (canvas) RealQR.renderToCanvas(canvas, buildPublicQrPassUrl());
@@ -2361,6 +2526,7 @@ function confirmSeatReservation() {
   }
   updateReservationPassDOM();
   ticket.removeAttribute("hidden");
+  saveBookingRecord();
 
   // Start live 10:00 countdown ring
   passCountdownSecs = 599;
@@ -3659,6 +3825,10 @@ function renderCompilerVisualOutput(suiteKey) {
 }
 
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeDashboardModal();
+    if (!document.getElementById("resourceViewerModal")?.hasAttribute("hidden")) closeResourceModal();
+  }
   if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
     const page = document.getElementById("compilerPage");
     if (page && !page.hasAttribute("hidden")) executeCompilerCode();
@@ -3680,5 +3850,7 @@ window.addEventListener("DOMContentLoaded", () => {
   renderCampusLabs();
   loadStudyPassage("matlab", document.querySelector(".ml-topic-pills .ml-pill"));
   checkMobileQrPassLanding();
+  updateAccountBookingDock();
+  window.setInterval(updateAccountBookingDock, 15000);
 });
 

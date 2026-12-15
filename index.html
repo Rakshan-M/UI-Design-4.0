@@ -41,6 +41,11 @@
 
   <!-- Persistent Bottom-Right Student Account & Demo Login Widget -->
   <div class="bottom-account-dock" id="bottomAccountDock">
+    <button type="button" class="booking-dock-summary" id="bookingDockSummary" hidden onclick="openDashboardModal()" aria-label="Open booked lab details">
+      <span class="booking-dock-indicator"></span>
+      <span class="booking-dock-copy"><strong id="bookingDockWhen">Lab booked</strong><small id="bookingDockWhere">Your seat and route</small></span>
+      <span class="booking-dock-arrow">↗</span>
+    </button>
     <button type="button" class="account-dock-btn" id="accountDockBtn" onclick="openAccountModal()">
       <span class="acc-avatar" id="accDockAvatar">RM</span>
       <span class="acc-info">
@@ -392,6 +397,11 @@
                         <button type="button" onclick="openCompilerPage(currentSlotSoftware)">Warm Up in Cloud Compiler ↗</button>
                       </div>
                     </div>
+                    <aside class="lpc-micro-nav" aria-label="Indoor route to selected lab">
+                      <div class="lpc-route-kicker"><span>WALK ROUTE</span><span id="lpcRouteDuration">2 MIN</span></div>
+                      <div class="lpc-route-steps" id="lpcRouteSteps"></div>
+                      <button type="button" class="lpc-route-button" onclick="showIndoorRoute()">View directions <span>↗</span></button>
+                    </aside>
                   </div>
                 </div>
               </div>
@@ -1143,6 +1153,17 @@
       </div>
       <div class="sm-body" id="qrModalBody"></div>
     </div>
+  </div>
+
+  <!-- Compact dashboard opened from the top navigation -->
+  <div class="modal-backdrop dashboard-backdrop" id="dashboardModal" hidden onclick="if(event.target===this)closeDashboardModal()">
+    <section class="submission-modal-card dashboard-card" role="dialog" aria-modal="true" aria-labelledby="dashboardTitle">
+      <div class="sm-header dashboard-header">
+        <div><span class="sm-badge">SHIFT LAB · CAMPUS OVERVIEW</span><h3 id="dashboardTitle">Your lab dashboard</h3></div>
+        <button class="sm-close" type="button" onclick="closeDashboardModal()" aria-label="Close dashboard">✕</button>
+      </div>
+      <div class="dashboard-body" id="dashboardBody"></div>
+    </section>
   </div>
 
   <!-- ========================================================================

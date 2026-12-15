@@ -327,8 +327,8 @@
         `<div class="lg-ball" id="lgBall">` +
           `<canvas class="lg-glass-canvas" id="lgGlassCanvas" width="420" height="420"></canvas>` +
           `<div class="lg-inside">` +
-            `<svg class="lg-lit lg-lit-10" viewBox="0 0 90 90" aria-hidden="true"><defs><filter id="lgBlur10"><feGaussianBlur stdDeviation="12"/></filter></defs><circle cx="45" cy="45" r="15" fill="#FFFFFF" opacity="0.68" filter="url(#lgBlur10)"/></svg>` +
-            `<svg class="lg-lit lg-lit-12" viewBox="0 0 80 90" aria-hidden="true"><defs><filter id="lgBlur12"><feGaussianBlur stdDeviation="6"/></filter></defs><path d="M36 8 C62 16 72 42 62 72 C67 44 55 22 36 8 Z" fill="#FFFFFF" opacity="0.56" filter="url(#lgBlur12)"/></svg>` +
+            `<span class="lg-glow lg-glow-core" aria-hidden="true"></span>` +
+            `<span class="lg-glow lg-glow-sheen" aria-hidden="true"></span>` +
             `<svg class="lg-face" id="lgFaceSvg" viewBox="-36 -36 72 72" aria-hidden="true">` +
               `<g id="lgEyesNormal"><rect x="-15.5" y="-10.5" width="10" height="21" rx="5" fill="#FFFFFF"/><rect x="5.5" y="-10.5" width="10" height="21" rx="5" fill="#FFFFFF"/></g>` +
               `<g id="lgEyesHappy" style="display:none"><path d="M-18 -1 Q-11 -11 -4 -1" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M4 -1 Q11 -11 18 -1" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" fill="none"/></g>` +
@@ -378,9 +378,12 @@
           document.getElementById("lgAgentRoom")?.setAttribute("data-home", "false");
           document.getElementById("lgGreeter")?.setAttribute("data-lens-mode", "true");
           document.getElementById("lgSpeechBubble")?.classList.remove("open");
+          surface.setAttribute("data-lumi-active", "true");
           triggerCausticWave();
         } else if (agent.inLensSection && !entry.isIntersecting) {
           agent.inLensSection = false;
+          surface.removeAttribute("data-lumi-active");
+          document.querySelector(".lumi-current-sentence")?.classList.remove("lumi-current-sentence");
           document.getElementById("lgGreeter")?.removeAttribute("data-lens-mode");
           returnAgentHome();
         }
@@ -735,8 +738,8 @@
     agent.particles.push({
       kind: "absorb", x: x + (Math.random() - 0.5) * 7, y: y + (Math.random() - 0.5) * 7,
       vx: (Math.random() - 0.5) * 0.9, vy: (Math.random() - 0.5) * 0.9,
-      size: 1.1 + Math.random() * 1.5, color: Math.random() > 0.5 ? "#FFAE7B" : "#FFE9C9",
-      life: 1, decay: 0.018, seekOrb: true
+      size: 1.3 + Math.random() * 1.6, color: Math.random() > 0.5 ? "#FF9D69" : "#FFF1D4",
+      life: 1, decay: 0.014, seekOrb: true, trailX: x, trailY: y
     });
   }
 
@@ -792,6 +795,8 @@
     for (let i = agent.particles.length - 1; i >= 0; i--) {
       const pt = agent.particles[i];
       if (pt.seekOrb) {
+        pt.trailX = pt.x;
+        pt.trailY = pt.y;
         const tx = agent.x + 60 * agent.scale, ty = agent.y + 60 * agent.scale;
         const dx = tx - pt.x, dy = ty - pt.y;
         if (Math.hypot(dx, dy) < 14 * agent.scale) { agent.particles.splice(i, 1); continue; }
@@ -801,6 +806,20 @@
         const dx = pt.seekPoint.x - pt.x, dy = pt.seekPoint.y - pt.y;
         pt.vx = (pt.vx + dx * 0.006) * 0.965;
         pt.vy = (pt.vy + dy * 0.006) * 0.965;
+      } else if (pt.kind === "absorb") {
+        ctx.globalAlpha *= 0.54;
+        ctx.strokeStyle = pt.color;
+        ctx.lineWidth = Math.max(0.8, pt.size * 0.8);
+        ctx.lineCap = "round";
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = pt.color;
+        ctx.beginPath();
+        ctx.moveTo((pt.trailX - pt.x) * 2.7, (pt.trailY - pt.y) * 2.7);
+        ctx.lineTo(0, 0);
+        ctx.stroke();
+        ctx.globalAlpha *= 1.7;
+        ctx.fillStyle = pt.color;
+        ctx.beginPath(); ctx.arc(0, 0, pt.size, 0, Math.PI * 2); ctx.fill();
       } else {
         pt.vy += 0.09;
         pt.vx *= 0.985;
@@ -1727,11 +1746,21 @@
       agent.idleMessageShown = false;
       const now = performance.now();
       const text = e.target?.closest?.("#manuscriptParagraphs p");
+      if (agent.inLensSection) {
+        document.querySelector(".lumi-current-sentence")?.classList.remove("lumi-current-sentence");
+        text?.classList.add("lumi-current-sentence");
+      }
       if (agent.inLensSection && text && now - agent.lastAbsorbAt > 105) {
         agent.lastAbsorbAt = now;
         const range = document.caretRangeFromPoint?.(e.clientX, e.clientY);
         const wordRect = range?.getBoundingClientRect?.();
-        spawnAbsorbSpark(wordRect?.width ? wordRect.left + wordRect.width / 2 : e.clientX, wordRect?.height ? wordRect.top + wordRect.height / 2 : e.clientY);
+        const wordX = wordRect?.width ? wordRect.left + wordRect.width / 2 : e.clientX;
+        const wordY = wordRect?.height ? wordRect.top + wordRect.height / 2 : e.clientY;
+        spawnAbsorbSpark(wordX, wordY);
+        if (wordRect?.width > 26) {
+          spawnAbsorbSpark(wordRect.left + wordRect.width * 0.22, wordY + 2);
+          spawnAbsorbSpark(wordRect.left + wordRect.width * 0.78, wordY - 2);
+        }
       }
     }, { passive: true });
 
