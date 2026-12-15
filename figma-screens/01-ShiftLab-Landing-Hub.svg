@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1080" viewBox="0 0 1440 1080">
+  <defs>
+    <linearGradient id="bgCanvas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8F7F3"/>
+      <stop offset="55%" stop-color="#F3F2EC"/>
+      <stop offset="100%" stop-color="#ECEAE1"/>
+    </linearGradient>
+    <radialGradient id="stageGlow" cx="72%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#FDE0B6" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#E4ECFF" stop-opacity="0.65"/>
+    </radialGradient>
+    <radialGradient id="lumiOrbGrad" cx="45%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#FFF7B2"/>
+      <stop offset="32%" stop-color="#F7BBE0"/>
+      <stop offset="65%" stop-color="#FBB868"/>
+      <stop offset="100%" stop-color="#E86531"/>
+    </radialGradient>
+    <linearGradient id="emeraldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E9F6E"/>
+      <stop offset="100%" stop-color="#067651"/>
+    </linearGradient>
+  </defs>
+
+  <!-- MAIN ARTBOARD BACKGROUND (Warm Whiter Surface — Zero Sidebar Divider Line!) -->
+  <g id="Frame_01_ShiftLab_Immersive_Hub">
+    <rect width="1440" height="1080" fill="url(#bgCanvas)"/>
+
+    <!-- TOP FLOATING BAR -->
+    <g id="Top_Navigation_Pills">
+      <rect x="32" y="20" width="218" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.82"/>
+      <circle cx="52" cy="39" r="6" fill="#E85D2A"/>
+      <text x="66" y="44" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="800" fill="#141413">ShiftLab</text>
+      <text x="136" y="44" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="600" fill="#8C8C84">Edition ’26 · SDG 4</text>
+
+      <rect x="450" y="20" width="490" height="38" rx="19" fill="#FFFFFF"/>
+      <circle cx="472" cy="39" r="5" fill="#0E9F6E"/>
+      <text x="486" y="44" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="600" fill="#52524C">Practical Exam Tomorrow · Free Break: 2:00 – 3:00 PM</text>
+      <rect x="818" y="26" width="112" height="26" rx="13" fill="#E6F7F1"/>
+      <text x="832" y="43" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="11" font-weight="700" fill="#087A55">14 PCs Open</text>
+
+      <rect x="1174" y="20" width="234" height="38" rx="19" fill="#141413"/>
+      <text x="1198" y="44" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#F8F7F3">Launch Free Cloud Compiler ↗</text>
+    </g>
+
+    <!-- TRANSPARENT BORDERLESS SHOPIFY-EDITIONS SIDEBAR (NO VERTICAL DIVIDER LINE!) -->
+    <g id="Transparent_Borderless_Sidebar">
+      <text x="36" y="106" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.4" fill="#8C8C84">CURRICULUM INDEX</text>
+
+      <text x="36" y="142" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#8C8C84">Overview</text>
+      <text x="242" y="142" font-family="Georgia, Instrument Serif, serif" font-size="18" text-anchor="end" fill="#8C8C84">I</text>
+
+      <!-- Active Item with Dotted Leader -->
+      <text x="36" y="174" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="800" fill="#141413">Engineering</text>
+      <line x1="166" y1="169" x2="220" y2="169" stroke="#7D7D75" stroke-width="1.6" stroke-dasharray="2,4"/>
+      <text x="242" y="174" font-family="Georgia, Instrument Serif, serif" font-size="18" font-weight="700" text-anchor="end" fill="#141413">II</text>
+
+      <!-- Expanded Course -> Year -> Subject Subtabs -->
+      <g id="Engineering_Year_Subject_Cascade">
+        <rect x="44" y="188" width="46" height="22" rx="6" fill="#141413"/>
+        <text x="53" y="203" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">1st Yr</text>
+        <rect x="94" y="188" width="48" height="22" rx="6" fill="#E7E6DF"/>
+        <text x="103" y="203" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="11" font-weight="700" fill="#52524C">2nd Yr</text>
+        <rect x="146" y="188" width="48" height="22" rx="6" fill="#E7E6DF"/>
+        <text x="155" y="203" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="11" font-weight="700" fill="#52524C">3rd Yr</text>
+        <rect x="198" y="188" width="46" height="22" rx="6" fill="#E7E6DF"/>
+        <text x="207" y="203" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="11" font-weight="700" fill="#52524C">4th Yr</text>
+
+        <rect x="44" y="218" width="200" height="28" rx="8" fill="#FADFD4"/>
+        <text x="54" y="236" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="700" fill="#B93E12">Maths — MATLAB</text>
+        <text x="192" y="236" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#B93E12">DEMO</text>
+
+        <rect x="44" y="250" width="200" height="28" rx="8" fill="#EAE9E2"/>
+        <text x="54" y="268" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="600" fill="#32322E">CAED — SolidWorks</text>
+        <text x="194" y="268" font-family="JetBrains Mono, monospace" font-size="10" fill="#52524C">3D CAD</text>
+
+        <rect x="44" y="282" width="200" height="28" rx="8" fill="#EAE9E2"/>
+        <text x="54" y="300" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="600" fill="#32322E">DSA Lab — Python/C</text>
+        <text x="198" y="300" font-family="JetBrains Mono, monospace" font-size="10" fill="#52524C">CODE</text>
+      </g>
+
+      <text x="36" y="344" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#8C8C84">Medical</text>
+      <text x="242" y="344" font-family="Georgia, Instrument Serif, serif" font-size="18" text-anchor="end" fill="#8C8C84">III</text>
+
+      <text x="36" y="376" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#8C8C84">Architecture</text>
+      <text x="242" y="376" font-family="Georgia, Instrument Serif, serif" font-size="18" text-anchor="end" fill="#8C8C84">IV</text>
+
+      <text x="36" y="408" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#8C8C84">Sciences</text>
+      <text x="242" y="408" font-family="Georgia, Instrument Serif, serif" font-size="18" text-anchor="end" fill="#8C8C84">V</text>
+
+      <text x="36" y="440" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#8C8C84">CAED Studio</text>
+      <text x="242" y="440" font-family="Georgia, Instrument Serif, serif" font-size="18" text-anchor="end" fill="#8C8C84">VI</text>
+
+      <text x="36" y="472" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#8C8C84">1-Hr Lab Slots</text>
+      <text x="242" y="472" font-family="Georgia, Instrument Serif, serif" font-size="18" text-anchor="end" fill="#8C8C84">VII</text>
+
+      <text x="36" y="504" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#8C8C84">Orb Tutor AI</text>
+      <text x="242" y="504" font-family="Georgia, Instrument Serif, serif" font-size="18" text-anchor="end" fill="#8C8C84">VIII</text>
+
+      <text x="36" y="536" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" fill="#8C8C84">Cloud Compiler</text>
+      <text x="242" y="536" font-family="Georgia, Instrument Serif, serif" font-size="18" text-anchor="end" fill="#8C8C84">IX</text>
+
+      <!-- LOLASHVILI.DESIGN ILLUSTRATED SIDEBAR ROOM + LIQUID GLASS ORB + DARK SPEECH BUBBLE -->
+      <g id="Lolashvili_Sidebar_Room_And_Liquid_Glass_Chatbot">
+        <!-- Warm Lamp Glow -->
+        <circle cx="176" cy="912" r="34" fill="#FFD66E" fill-opacity="0.28"/>
+        <!-- Wall Art -->
+        <rect x="42" y="882" width="28" height="21" rx="2.5" fill="#FAF9F4" stroke="#8C8C84" stroke-width="1.3"/>
+        <path d="M46 899 L53 890 L58 896 L62 892 L67 899 Z" fill="#FDE0D4" stroke="#8C8C84" stroke-width="1.1"/>
+        <!-- Rug -->
+        <ellipse cx="111" cy="974" rx="58" ry="8" fill="#E8E6DD" stroke="#9C9B92" stroke-dasharray="3,3"/>
+        <!-- Potted Plant -->
+        <path d="M48 960 H60 L58 974 H50 Z" fill="#EFECE3" stroke="#7A7972" stroke-width="1.3"/>
+        <path d="M54 960 V946" stroke="#5A7D5A" stroke-width="1.5"/>
+        <circle cx="50" cy="949" r="4" fill="#A7E3C5"/>
+        <circle cx="58" cy="946" r="4" fill="#A7E3C5"/>
+        <!-- Cozy Armchair -->
+        <rect x="80" y="908" width="60" height="48" rx="18" fill="#F4F2EA" stroke="#7D7C74" stroke-width="1.4"/>
+        <rect x="72" y="930" width="16" height="32" rx="8" fill="#FAF8F2" stroke="#7D7C74" stroke-width="1.4"/>
+        <rect x="132" y="930" width="16" height="32" rx="8" fill="#FAF8F2" stroke="#7D7C74" stroke-width="1.4"/>
+        <rect x="82" y="944" width="56" height="16" rx="7" fill="#FFFFFF" stroke="#7D7C74" stroke-width="1.4"/>
+        <!-- Floor Lamp -->
+        <line x1="176" y1="920" x2="176" y2="973" stroke="#7D7C74" stroke-width="1.6"/>
+        <line x1="166" y1="973" x2="186" y2="973" stroke="#7D7C74" stroke-width="2"/>
+        <circle cx="176" cy="919" r="4.5" fill="#FFC93C"/>
+        <path d="M164 919 L169 902 H183 L188 919 Z" fill="#FFF3CF" stroke="#7D7C74" stroke-width="1.4"/>
+        <!-- Liquid Glass Orb in Armchair -->
+        <circle cx="110" cy="924" r="28" fill="url(#lumiOrbGrad)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <rect x="103" y="916" width="5.5" height="13" rx="2.7" fill="#FFFFFF"/>
+        <rect x="113" y="916" width="5.5" height="13" rx="2.7" fill="#FFFFFF"/>
+        <!-- Celebratory Flowers -->
+        <circle cx="72" cy="872" r="6" fill="#FF8A4D"/>
+        <circle cx="146" cy="882" r="5" fill="#8B5CF6"/>
+        <!-- Dark Typewriter Speech Bubble -->
+        <rect x="148" y="866" width="234" height="38" rx="14" fill="#141414"/>
+        <text x="162" y="890" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Hi! Click ✦ Ask AI to book a 2 PM PC!</text>
+      </g>
+
+      <text x="36" y="1008" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="800" fill="#141413">© ShiftLab Hub ’26</text>
+      <text x="36" y="1026" font-family="Georgia, serif" font-size="13" fill="#63635C">SDG 4 · Quality Education</text>
+      <text x="36" y="1044" font-family="Georgia, serif" font-size="13" fill="#63635C">BMSIT&amp;M · Event 1</text>
+    </g>
+
+    <!-- HERO SECTION + GRAPHICAL STAGE -->
+    <g id="Hero_Section">
+      <rect x="292" y="92" width="290" height="26" rx="13" fill="#E8E7E0"/>
+      <text x="306" y="109" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#141413">CHAPTER I / ZERO-LICENSE LAB EQUITY</text>
+
+      <text x="292" y="166" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.5" fill="#141413">Practise every paid software.</text>
+      <text x="292" y="220" font-family="Georgia, Instrument Serif, serif" font-style="italic" font-size="52" fill="#E85D2A">Before tomorrow’s lab exam.</text>
+
+      <text x="292" y="256" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" fill="#52524C">No ₹1,20,000 SolidWorks or MATLAB license at home? Only 1 free hour between classes?</text>
+      <text x="292" y="278" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" fill="#52524C">Run browser-native demo compilers instantly—or reserve an open campus lab PC in 1 tap.</text>
+
+      <!-- Quick Exam Router Card -->
+      <rect x="292" y="302" width="560" height="148" rx="18" fill="#FFFFFF" stroke="#E2E1D9"/>
+      <text x="314" y="328" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8C8C84">QUICK EXAM PREP ROUTER · MATLAB R2026b SELECTED</text>
+      <rect x="314" y="342" width="516" height="40" rx="10" fill="#FAF9F5" stroke="#DCDAD1"/>
+      <text x="328" y="367" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="700" fill="#141413">MATLAB R2026b — Engineering Mathematics Lab (Sem I/II)</text>
+
+      <rect x="314" y="394" width="252" height="42" rx="11" fill="#141413"/>
+      <text x="342" y="420" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Run Free Cloud Demo (0 Install)</text>
+
+      <rect x="578" y="394" width="252" height="42" rx="11" fill="#E6F7F1" stroke="#0E9F6E"/>
+      <text x="602" y="420" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#077A55">Reserve 2–3 PM Campus PC (14)</text>
+
+      <!-- Right Graphical Interactive Bento Stage -->
+      <g id="Hero_3D_Graphical_Stage">
+        <rect x="880" y="92" width="524" height="358" rx="24" fill="url(#stageGlow)" stroke="#E2E1D9"/>
+        <ellipse cx="1142" cy="268" rx="190" ry="105" fill="none" stroke="#E85D2A" stroke-opacity="0.25" stroke-width="1.5"/>
+        <ellipse cx="1142" cy="268" rx="135" ry="74" fill="none" stroke="#2457F5" stroke-opacity="0.22" stroke-width="1.5"/>
+
+        <!-- MATLAB Floating Cartridge -->
+        <rect x="906" y="118" width="224" height="106" rx="16" fill="#FFFFFF" stroke="#E6E5DD"/>
+        <rect x="922" y="132" width="114" height="20" rx="10" fill="#FDE6DC"/>
+        <text x="930" y="146" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#C24114">ENGG · YR 1 · MATHS</text>
+        <text x="922" y="174" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="800" fill="#141413">MATLAB 3D Mesh</text>
+        <text x="922" y="194" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" fill="#52524C">eig(A) · ode45 · surf(X,Y,Z)</text>
+
+        <!-- SolidWorks CAED Floating Cartridge -->
+        <rect x="1156" y="156" width="224" height="106" rx="16" fill="#0E131F"/>
+        <rect x="1172" y="170" width="118" height="20" rx="10" fill="#1E3264"/>
+        <text x="1180" y="184" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#8DB4FF">ENGG · YR 1 · CAED</text>
+        <text x="1172" y="212" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">SolidWorks Cloud</text>
+        <text x="1172" y="232" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" fill="#9FB0D9">1st-Angle Ortho &amp; Iso CAD</text>
+
+        <!-- Refractive Glass-Orb Mascot Pill -->
+        <rect x="944" y="348" width="434" height="78" rx="39" fill="#FFFFFF" stroke="#F4C7B5"/>
+        <circle cx="988" cy="387" r="29" fill="url(#lumiOrbGrad)"/>
+        <rect x="982" y="377" width="6" height="16" rx="3" fill="#FFFFFF"/>
+        <rect x="993" y="377" width="6" height="16" rx="3" fill="#FFFFFF"/>
+        <text x="1032" y="382" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="800" fill="#141413">Ask Lumi AI Tutor (Gemini Connected)</text>
+        <text x="1032" y="402" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" fill="#52524C">Paste dense syllabus notes → coral highlights &amp; Viva prep</text>
+      </g>
+    </g>
+
+    <!-- PROBLEM STATEMENT 4 CORE PANEL: 1-HOUR CAMPUS LAB FINDER & LIVE SEAT MATRIX -->
+    <g id="Problem_4_Campus_1Hr_Slot_Finder">
+      <rect x="292" y="478" width="1112" height="566" rx="24" fill="#FFFFFF" stroke="#E2E1D9"/>
+
+      <text x="324" y="516" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#E85D2A">CHAPTER VII / PROBLEM STATEMENT 4 · 1-HOUR FREE WINDOW SYNCHRONIZER</text>
+      <text x="324" y="548" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="28" font-weight="800" fill="#141413">Where Can I Practise Before Tomorrow’s Lab Exam?</text>
+
+      <!-- Filter Pills Row -->
+      <rect x="324" y="568" width="142" height="34" rx="17" fill="#141413"/>
+      <text x="344" y="590" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">MATLAB R2026b</text>
+
+      <rect x="474" y="568" width="144" height="34" rx="17" fill="#FAF9F5" stroke="#DCDAD1"/>
+      <text x="494" y="590" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="700" fill="#141413">SolidWorks 2026</text>
+
+      <rect x="626" y="568" width="134" height="34" rx="17" fill="#FAF9F5" stroke="#DCDAD1"/>
+      <text x="646" y="590" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="700" fill="#141413">Python + CUDA</text>
+
+      <!-- 1-Hour Break Window Selector -->
+      <rect x="942" y="568" width="130" height="34" rx="17" fill="#FAF9F5" stroke="#DCDAD1"/>
+      <text x="962" y="590" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="600" fill="#52524C">1:00 – 2:00 PM</text>
+
+      <rect x="1080" y="568" width="186" height="34" rx="17" fill="#141413"/>
+      <text x="1098" y="590" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">2:00 – 3:00 PM ★ My Break</text>
+
+      <rect x="1274" y="568" width="98" height="34" rx="17" fill="#FAF9F5" stroke="#DCDAD1"/>
+      <text x="1290" y="590" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="600" fill="#52524C">3–4 PM</text>
+
+      <!-- Left Column: Campus Labs (Available vs Lecture-Reserved) -->
+      <g id="Campus_Lab_Availability_Cards">
+        <!-- Card 1: Open & Selected -->
+        <rect x="324" y="624" width="468" height="114" rx="16" fill="#F2FBF7" stroke="#0E9F6E" stroke-width="2"/>
+        <rect x="342" y="640" width="174" height="22" rx="11" fill="#D5F5E9"/>
+        <text x="352" y="655" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#077A55">● 14 WORKSTATIONS FREE</text>
+        <text x="706" y="655" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="700" fill="#52524C">2 min walk</text>
+        <text x="342" y="686" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" fill="#141413">BSN Block · AIML &amp; Computation Lab 304</text>
+        <text x="342" y="712" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" fill="#325247">Verified: MATLAB R2026b + Simulink · No Lecture 2:00 – 3:00 PM</text>
+
+        <!-- Card 2: Open -->
+        <rect x="324" y="752" width="468" height="110" rx="16" fill="#FFFFFF" stroke="#E2E1D9"/>
+        <rect x="342" y="768" width="174" height="22" rx="11" fill="#E6F7F1"/>
+        <text x="352" y="783" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#077A55">● 11 WORKSTATIONS FREE</text>
+        <text x="706" y="783" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="700" fill="#8C8C84">3 min walk</text>
+        <text x="342" y="814" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" fill="#141413">Mech Block · CAED &amp; Parametric Studio 108</text>
+        <text x="342" y="838" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" fill="#52524C">Verified: SolidWorks 2026 · AutoCAD · MATLAB R2026b</text>
+
+        <!-- Card 3: Blocked by Lecture! -->
+        <rect x="324" y="876" width="468" height="110" rx="16" fill="#F4F3ED" stroke="#DCDAD1" stroke-dasharray="6,4"/>
+        <rect x="342" y="892" width="186" height="22" rx="11" fill="#FEE2E2"/>
+        <text x="352" y="907" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#B91C1C">✕ RESERVED FOR LECTURE</text>
+        <text x="342" y="938" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" fill="#7C7B74">Central Computing Hall 101 (Library Annex)</text>
+        <text x="342" y="962" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" fill="#8C8C84">Booked 2:00 – 3:00 PM: Departmental Internal Lecture</text>
+      </g>
+
+      <!-- Right Column: Interactive Workstation Seat Grid & Instant 1-Hour Slot Confirmation -->
+      <g id="Seat_Picker_Matrix">
+        <rect x="816" y="624" width="556" height="390" rx="18" fill="#FAF9F5" stroke="#E2E1D9"/>
+        <text x="842" y="654" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8C8C84">BSN BLOCK · 3RD FLOOR · UPDATED 12S AGO</text>
+        <text x="842" y="680" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20" font-weight="800" fill="#141413">Select Workstation in Lab 304</text>
+
+        <!-- Row 1 of Seats -->
+        <rect x="842" y="704" width="80" height="54" rx="10" fill="#FFFFFF" stroke="#0E9F6E"/>
+        <text x="862" y="728" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#141413">PC-01</text>
+        <text x="866" y="746" font-family="JetBrains Mono, monospace" font-size="10" fill="#0E9F6E">Ready</text>
+
+        <rect x="930" y="704" width="80" height="54" rx="10" fill="#E5E4DC"/>
+        <text x="950" y="728" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#9C9B93">PC-02</text>
+        <text x="952" y="746" font-family="JetBrains Mono, monospace" font-size="10" fill="#9C9B93">In Use</text>
+
+        <rect x="1018" y="704" width="80" height="54" rx="10" fill="#FFFFFF" stroke="#0E9F6E"/>
+        <text x="1038" y="728" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#141413">PC-03</text>
+        <text x="1042" y="746" font-family="JetBrains Mono, monospace" font-size="10" fill="#0E9F6E">Ready</text>
+
+        <rect x="1106" y="704" width="80" height="54" rx="10" fill="#FFFFFF" stroke="#0E9F6E"/>
+        <text x="1126" y="728" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#141413">PC-04</text>
+        <text x="1130" y="746" font-family="JetBrains Mono, monospace" font-size="10" fill="#0E9F6E">Ready</text>
+
+        <rect x="1194" y="704" width="80" height="54" rx="10" fill="#E5E4DC"/>
+        <text x="1214" y="728" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#9C9B93">PC-05</text>
+        <text x="1216" y="746" font-family="JetBrains Mono, monospace" font-size="10" fill="#9C9B93">In Use</text>
+
+        <rect x="1282" y="704" width="66" height="54" rx="10" fill="#FFFFFF" stroke="#0E9F6E"/>
+        <text x="1295" y="728" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#141413">PC-06</text>
+
+        <!-- Row 2 of Seats (PC-07 Highlighted Selected!) -->
+        <rect x="842" y="770" width="80" height="54" rx="10" fill="url(#emeraldGrad)"/>
+        <text x="862" y="794" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#FFFFFF">PC-07</text>
+        <text x="858" y="812" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#E6FFF5">★ HELD</text>
+
+        <rect x="930" y="770" width="80" height="54" rx="10" fill="#FFFFFF" stroke="#0E9F6E"/>
+        <text x="950" y="794" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#141413">PC-08</text>
+        <text x="954" y="812" font-family="JetBrains Mono, monospace" font-size="10" fill="#0E9F6E">Ready</text>
+
+        <rect x="1018" y="770" width="80" height="54" rx="10" fill="#E5E4DC"/>
+        <text x="1038" y="794" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#9C9B93">PC-09</text>
+
+        <rect x="1106" y="770" width="80" height="54" rx="10" fill="#FFFFFF" stroke="#0E9F6E"/>
+        <text x="1126" y="794" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#141413">PC-10</text>
+
+        <rect x="1194" y="770" width="80" height="54" rx="10" fill="#FFFFFF" stroke="#0E9F6E"/>
+        <text x="1214" y="794" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#141413">PC-11</text>
+
+        <rect x="1282" y="770" width="66" height="54" rx="10" fill="#FFFFFF" stroke="#0E9F6E"/>
+        <text x="1295" y="794" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#141413">PC-12</text>
+
+        <!-- Booking Confirmation Bar -->
+        <rect x="842" y="852" width="506" height="72" rx="14" fill="#FFFFFF" stroke="#DCDAD1"/>
+        <text x="862" y="882" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="800" fill="#141413">Workstation PC-07 · Today 2:00 – 3:00 PM</text>
+        <text x="862" y="904" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" fill="#52524C">MATLAB R2026b + SolidWorks 2026 Pre-Installed · 60-Min Hold</text>
+
+        <rect x="1180" y="866" width="152" height="44" rx="11" fill="#0E9F6E"/>
+        <text x="1200" y="893" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Reserve 1-Hr Slot</text>
+
+        <text x="842" y="960" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" font-weight="700" fill="#E85D2A">⚡ Can’t walk to BSN Block? Click “Launch Free Cloud Compiler ↗” to practise in browser now.</text>
+      </g>
+    </g>
+  </g>
+</svg>
+
