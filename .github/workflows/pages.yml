@@ -34,6 +34,8 @@ jobs:
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: .
+      - name: Wait for artifact indexing
+        run: sleep 15
       - name: Deploy the site
         id: deployment
         uses: actions/deploy-pages@v4
