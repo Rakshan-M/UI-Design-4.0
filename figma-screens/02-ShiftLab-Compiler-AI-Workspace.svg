@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1024" viewBox="0 0 1440 1024">
+  <defs>
+    <radialGradient id="orbMascotBig" cx="46%" cy="38%" r="56%">
+      <stop offset="0%" stop-color="#FFF7AD"/>
+      <stop offset="30%" stop-color="#F6AFE0"/>
+      <stop offset="62%" stop-color="#FCBC68"/>
+      <stop offset="100%" stop-color="#E7622E"/>
+    </radialGradient>
+    <linearGradient id="runBtnGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <g id="Frame_02_Cloud_Compiler_And_Refractive_AI_Orb">
+    <rect width="1440" height="1024" fill="#0F1219"/>
+
+    <!-- COMPILER TOP BAR -->
+    <g id="Compiler_Header">
+      <rect width="1440" height="62" fill="#161A24"/>
+      <rect x="24" y="14" width="174" height="34" rx="17" fill="#232938"/>
+      <text x="42" y="36" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">← Back to ShiftLab Hub</text>
+
+      <rect x="220" y="14" width="164" height="34" rx="9" fill="#2A3550"/>
+      <text x="238" y="36" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">MATLAB R2026b Demo</text>
+
+      <text x="404" y="36" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#96A1BC">SolidWorks CAED Cloud</text>
+      <text x="582" y="36" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#96A1BC">Python / PyTorch Lab</text>
+      <text x="744" y="36" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#96A1BC">Verilog HDL Waveforms</text>
+
+      <text x="980" y="36" font-family="JetBrains Mono, monospace" font-size="12" fill="#4CE0A8">● Free Student Cloud Kernel · ₹0 License</text>
+      <rect x="1238" y="13" width="178" height="36" rx="10" fill="url(#runBtnGrad)"/>
+      <text x="1258" y="36" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">▶ Run Exam Output</text>
+    </g>
+
+    <!-- TOP HALF: ONLINE FREE DEMO COMPILER + LIVE 3D/HARMONIC OUTPUT -->
+    <g id="Online_Compiler_Workbench">
+      <!-- Code Editor Pane -->
+      <rect x="24" y="82" width="684" height="410" rx="18" fill="#131722" stroke="#262D40"/>
+      <text x="46" y="112" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#FFFFFF">exam_cycle_01_eigen_ode.m — Editable Free Cloud Compiler</text>
+      <line x1="24" y1="126" x2="708" y2="126" stroke="#262D40"/>
+
+      <text x="46" y="156" font-family="JetBrains Mono, monospace" font-size="13" fill="#6A7896">1  % Practical Exam Q1: Eigenvalues &amp; Damped Harmonic ODE45</text>
+      <text x="46" y="182" font-family="JetBrains Mono, monospace" font-size="13" fill="#E8ECF8">2  A = [4 -1 0; -1 4 -1; 0 -1 4];</text>
+      <text x="46" y="208" font-family="JetBrains Mono, monospace" font-size="13" fill="#93C5FD">3  [V, D] = eig(A);</text>
+      <text x="46" y="234" font-family="JetBrains Mono, monospace" font-size="13" fill="#E8ECF8">4  omega_n = 2.6;  zeta = 0.16;</text>
+      <text x="46" y="260" font-family="JetBrains Mono, monospace" font-size="13" fill="#FDBA74">5  [t, y] = ode45(@(t,y) [y(2); -2*zeta*omega_n*y(2)-omega_n^2*y(1)], [0 10], [1;0]);</text>
+      <text x="46" y="286" font-family="JetBrains Mono, monospace" font-size="13" fill="#E8ECF8">6  plot(t, y(:,1), 'LineWidth', 2); grid on;</text>
+
+      <!-- Console Output -->
+      <rect x="38" y="330" width="656" height="146" rx="12" fill="#0B0E15"/>
+      <text x="56" y="356" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#7E8BA8">STDOUT / WORKSPACE INSPECTOR (14 ms)</text>
+      <text x="56" y="382" font-family="JetBrains Mono, monospace" font-size="12" fill="#A7F3D0">&gt;&gt; Eigenvalues: 2.5858,  4.0000,  5.4142</text>
+      <text x="56" y="406" font-family="JetBrains Mono, monospace" font-size="12" fill="#A7F3D0">&gt;&gt; Verification norm(A*V - V*D) = 4.12e-16 (PASSED ✓)</text>
+      <text x="56" y="430" font-family="JetBrains Mono, monospace" font-size="12" fill="#A7F3D0">&gt;&gt; Reserved Campus Sync: State ready for BSN Lab 304 PC-07 (2:00 PM)</text>
+
+      <!-- Live Figure Viewport -->
+      <rect x="728" y="82" width="688" height="410" rx="18" fill="#131722" stroke="#262D40"/>
+      <text x="752" y="112" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#9FB0D9">MATLAB FIGURE 1 — LIVE HARMONIC &amp; PHASE RESPONSE</text>
+      <line x1="728" y1="126" x2="1416" y2="126" stroke="#262D40"/>
+      <line x1="764" y1="306" x2="1384" y2="306" stroke="#394460" stroke-width="1.5"/>
+      <path d="M 764 190 Q 820 410, 880 220 T 1000 290 T 1120 278 T 1240 302 T 1380 305" fill="none" stroke="#FF7A45" stroke-width="3.2"/>
+      <path d="M 764 306 Q 820 185, 885 355 T 1010 265 T 1140 318 T 1270 298 T 1380 306" fill="none" stroke="#4CE0A8" stroke-width="2.2"/>
+    </g>
+
+    <!-- BOTTOM HALF: REFRACTIVE GLASS-ORB STUDY SIMPLIFIER & GEMINI AI TUTOR -->
+    <g id="Refractive_Glass_Orb_Study_Workspace">
+      <!-- Left: Warm Cream Monospace Manuscript with Coral Highlights & Floating Refractive Glass Orb (Irakkkl Style!) -->
+      <rect x="24" y="514" width="760" height="486" rx="24" fill="#FCFBF7"/>
+      <text x="52" y="550" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#E85D2A">LUMI REFRACTIVE NOTES LENS · DROP SYLLABUS TO CRYSTALLIZE</text>
+
+      <text x="52" y="592" font-family="JetBrains Mono, monospace" font-size="14" fill="#B4B2AA">A linear transformation shifts almost every vector off its original span,</text>
+      <text x="52" y="616" font-family="JetBrains Mono, monospace" font-size="14" fill="#B4B2AA">mixing coordinates across axes until the underlying geometry tangles.</text>
+
+      <!-- Coral Highlight Block 1 + Orange Triangle -->
+      <rect x="50" y="646" width="234" height="24" rx="4" fill="#F2906E" fill-opacity="0.28"/>
+      <polygon points="290,652 301,658 290,665" fill="#E66232"/>
+      <text x="52" y="663" font-family="JetBrains Mono, monospace" font-size="14" fill="#191816">Eigenvalue decomposition   isolates the exact directions that refuse</text>
+      <text x="52" y="689" font-family="JetBrains Mono, monospace" font-size="14" fill="#191816">to rotate. When matrix A acts on eigenvector v, it scales cleanly by λ.</text>
+
+      <!-- Coral Highlight Block 2 + Orange Triangle -->
+      <rect x="50" y="752" width="248" height="24" rx="4" fill="#F2906E" fill-opacity="0.28"/>
+      <polygon points="304,758 315,764 304,771" fill="#E66232"/>
+      <text x="52" y="742" font-family="JetBrains Mono, monospace" font-size="14" fill="#191816">In tomorrow’s MATLAB viva, calling [V, D] = eig(A) integrates modal</text>
+      <text x="52" y="769" font-family="JetBrains Mono, monospace" font-size="14" fill="#191816">adaptive Runge-Kutta steps   without manual step-size tuning.</text>
+
+      <!-- Subtle Constellation Node Lines -->
+      <line x1="88" y1="644" x2="142" y2="628" stroke="#E85D2A" stroke-opacity="0.4"/>
+      <line x1="142" y1="628" x2="196" y2="652" stroke="#E85D2A" stroke-opacity="0.4"/>
+      <circle cx="88" cy="644" r="3" fill="#E85D2A"/>
+      <circle cx="142" cy="628" r="3" fill="#E85D2A"/>
+      <circle cx="196" cy="652" r="3" fill="#E85D2A"/>
+
+      <!-- THE FLOATING REFRACTIVE GLASS-ORB MASCOT -->
+      <g id="Lumi_Glass_Orb_Mascot">
+        <ellipse cx="446" cy="774" rx="54" ry="14" fill="#E7622E" fill-opacity="0.28"/>
+        <circle cx="446" cy="712" r="62" fill="url(#orbMascotBig)" stroke="#FFFFFF" stroke-width="2"/>
+        <text x="404" y="708" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#70220C" fill-opacity="0.34">det(A-λI)=0</text>
+        <text x="408" y="728" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#70220C" fill-opacity="0.34">eig(A) λv</text>
+        <!-- Two Glowing White Rounded Vertical Pill Eyes -->
+        <rect x="442" y="696" width="14" height="26" rx="7" fill="#FFFFFF"/>
+        <rect x="464" y="696" width="14" height="26" rx="7" fill="#FFFFFF"/>
+      </g>
+
+      <!-- 10-Second Digest Strip -->
+      <rect x="52" y="902" width="704" height="74" rx="12" fill="#FBE8E0"/>
+      <text x="70" y="926" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#B93E12">LUMI 10-SECOND VIVA SUMMARY</text>
+      <text x="70" y="952" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="600" fill="#191816">Columns of V in [V,D]=eig(A) are eigenvectors; trace(A) equals sum of eigenvalues λ!</text>
+
+      <!-- Right: Gemini Live AI Doubt Chat -->
+      <rect x="804" y="514" width="612" height="486" rx="24" fill="#161B26" stroke="#283146"/>
+      <circle cx="844" cy="554" r="16" fill="url(#orbMascotBig)"/>
+      <rect x="840" y="548" width="4" height="10" rx="2" fill="#FFFFFF"/>
+      <rect x="847" y="548" width="4" height="10" rx="2" fill="#FFFFFF"/>
+      <text x="872" y="551" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">Lumi Exam Doubt &amp; Viva Tutor</text>
+      <text x="872" y="569" font-family="JetBrains Mono, monospace" font-size="11" fill="#4CE0A8">● Powered by Google Gemini 2.5 Flash · Upload Notes Supported</text>
+
+      <rect x="830" y="600" width="560" height="72" rx="14" fill="#232B3E"/>
+      <text x="848" y="628" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Student: “How do I never confuse HP &amp; VP angles in SolidWorks CAED?”</text>
+      <text x="848" y="650" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12" fill="#9FB0D9">Attached: caed_projections_sheet.pdf</text>
+
+      <rect x="830" y="688" width="560" height="222" rx="14" fill="#1B2232" stroke="#313D58"/>
+      <text x="848" y="716" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FF8C61">LUMI · 3-POINT EXAM BREAKDOWN</text>
+      <text x="848" y="746" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" fill="#E8ECF8">1. Cross-Plane Rule: Inclination to HP (θ) is ALWAYS drawn above XY</text>
+      <text x="848" y="768" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" fill="#E8ECF8">   in Front View (VP); inclination to VP (φ) appears below XY in Top View.</text>
+      <text x="848" y="802" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" fill="#E8ECF8">2. Resting Edge First: Place resting base edge perpendicular to XY on</text>
+      <text x="848" y="824" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" fill="#E8ECF8">   the right before tilting the solid in Stage 2.</text>
+      <text x="848" y="858" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" fill="#4CE0A8">3. Try it live: Switch to “SolidWorks CAED Cloud” tab above to test θ = 40°!</text>
+
+      <rect x="830" y="932" width="460" height="46" rx="12" fill="#0F131C" stroke="#2D374E"/>
+      <text x="848" y="960" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" fill="#7E8BA8">Ask any practical doubt or upload study material...</text>
+      <rect x="1302" y="932" width="88" height="46" rx="12" fill="#E85D2A"/>
+      <text x="1324" y="960" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Ask ↗</text>
+    </g>
+  </g>
+</svg>
+
